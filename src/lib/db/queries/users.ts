@@ -8,6 +8,10 @@ export async function createUser(name: string) {
   return result;
 }
 
+export async function getUsers() {
+  return await db.select().from(users);
+}
+
 export async function getUserByName(name: string) {
   const result = await db.select().from(users).where(eq(users.name, name));
   return firstOrUndefined(result);
