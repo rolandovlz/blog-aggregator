@@ -6,7 +6,8 @@ import {
 
 import { handlerLogin, handlerRegister, handlerUsers } from "./commands/users";
 import { handlerResetUsers } from "./commands/reset";
-import { handlerAgg } from "./commands/fetch";
+import { handlerAgg } from "./commands/aggregate";
+import { handlerAddFeed } from "./commands/feeds";
 
 async function main() {
   const args = process.argv.slice(2);
@@ -24,6 +25,7 @@ async function main() {
   registerCommand(registry, "reset", handlerResetUsers);
   registerCommand(registry, "users", handlerUsers);
   registerCommand(registry, "agg", handlerAgg);
+  registerCommand(registry, "addfeed", handlerAddFeed);
 
   try {
     await runCommand(registry, cmdName, ...cmdArgs);

@@ -8,6 +8,13 @@
       "when": 1769149270292,
       "tag": "0000_dazzling_sunfire",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1769223148579,
+      "tag": "0001_big_cobalt_man",
+      "breakpoints": true
     }
   ]
 }
