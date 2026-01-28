@@ -5,15 +5,15 @@ import { Feed, User } from "../lib/db/schema";
 import { createFeedFollow } from "../lib/db/queries/feed-follows";
 import { printFeedFollow } from "./feed-follows";
 
-export async function handlerAddFeed(cmdName: string, ...args: string[]) {
+export async function handlerAddFeed(
+  cmdName: string,
+  user: User,
+  ...args: string[]
+) {
   if (args.length !== 2) {
     throw new Error(`usage:  ${cmdName} <feed_name> <url>`);
   }
   const cfg = readConfig();
-  const user = await getUserByName(cfg.currentUserName);
-  if (!user) {
-    throw new Error(`User ${cfg.currentUserName} not found`);
-  }
 
   const [feedName, url] = [args[0], args[1]];
 

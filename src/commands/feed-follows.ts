@@ -5,17 +5,18 @@ import {
 } from "../lib/db/queries/feed-follows";
 import { readConfig } from "../config";
 import { getUserByName } from "../lib/db/queries/users";
+import { User } from "../lib/db/schema";
 
-export async function handlerFollow(cmdName: string, ...args: string[]) {
+export async function handlerFollow(
+  cmdName: string,
+  user: User,
+  ...args: string[]
+) {
   if (args.length !== 1) {
     throw new Error(`usage:  ${cmdName} <url>`);
   }
 
   const cfg = readConfig();
-  const user = await getUserByName(cfg.currentUserName);
-  if (!user) {
-    throw new Error(`User ${cfg.currentUserName} not found`);
-  }
 
   const feedUrl = args[0];
   const feed = await getFeedByUrl(feedUrl);
@@ -29,12 +30,8 @@ export async function handlerFollow(cmdName: string, ...args: string[]) {
   printFeedFollow(feedFollow.userName, feedFollow.feedName);
 }
 
-export async function handlerFollowing(cmdName: string) {
+export async function handlerFollowing(_: string, user: User) {
   const cfg = readConfig();
-  const user = await getUserByName(cfg.currentUserName);
-  if (!user) {
-    throw new Error(`User ${cfg.currentUserName} not found`);
-  }
 
   const feedFollows = await getFeedFollowsForUser(user.id);
   if (feedFollows.length === 0) {
