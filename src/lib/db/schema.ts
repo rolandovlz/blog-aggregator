@@ -44,9 +44,7 @@ export const feedFollows = pgTable(
       .notNull()
       .references(() => feeds.id, { onDelete: "cascade" }),
   },
-  (t) => ({
-    indexes: [unique().on(t.userId, t.feedId)],
-  }),
+  (t) => [unique().on(t.userId, t.feedId)],
 );
 
 export type FeedFollows = typeof feedFollows.$inferSelect;
