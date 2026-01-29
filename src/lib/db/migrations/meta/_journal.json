@@ -22,6 +22,13 @@
       "when": 1769404761867,
       "tag": "0002_vengeful_screwball",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1769638918923,
+      "tag": "0003_pink_speed_demon",
+      "breakpoints": true
     }
   ]
 }
