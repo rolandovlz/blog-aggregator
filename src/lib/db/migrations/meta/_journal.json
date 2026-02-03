@@ -29,6 +29,13 @@
       "when": 1769638918923,
       "tag": "0003_pink_speed_demon",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1769875359027,
+      "tag": "0004_daffy_killmonger",
+      "breakpoints": true
     }
   ]
 }

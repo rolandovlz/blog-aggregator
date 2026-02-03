@@ -1,4 +1,4 @@
-import { getUserById, getUserByName } from "../lib/db/queries/users";
+import { getUserById } from "../lib/db/queries/users";
 import { createFeed, getFeeds } from "../lib/db/queries/feeds";
 import { readConfig } from "../config";
 import { Feed, User } from "../lib/db/schema";

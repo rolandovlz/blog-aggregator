@@ -1,6 +1,8 @@
 import { getNextFeedToFetch, markFeedFetched } from "../lib/db/queries/feeds";
 import { fetchFeed, RSSFeed } from "../lib/rss";
 import { parseDuration } from "../lib/time";
+import { createPost } from "../lib/db/queries/posts";
+import { Feed, NewPost } from "../lib/db/schema";
 
 export async function handlerAgg(cmdName: string, ...args: string[]) {
   if (args.length !== 1) {
@@ -31,23 +33,43 @@ export async function handlerAgg(cmdName: string, ...args: string[]) {
   });
 }
 
-function handleError(err: unknown) {
-  console.error(
-    `Error scraping feeds: ${err instanceof Error ? err.message : err}`,
-  );
-}
-
 async function scrapeFeeds() {
   const nextFeed = await getNextFeedToFetch();
   if (!nextFeed) {
     throw new Error("No feeds to scrape");
   }
 
-  await markFeedFetched(nextFeed.id);
-  const feed: RSSFeed = await fetchFeed(nextFeed.url);
+  console.log("Found feed to fetch");
+  scrapeFeed(nextFeed);
+}
 
-  console.log(`\nCurrent feed: ${feed.channel.title}\n`);
-  for (const item of feed.channel.item) {
-    console.log(`* ${item.title}`);
+async function scrapeFeed(feed: Feed) {
+  await markFeedFetched(feed.id);
+  const feedData: RSSFeed = await fetchFeed(feed.url);
+
+  for (const item of feedData.channel.item) {
+    console.log(`Found post %s`, item.title);
+
+    const now = new Date();
+
+    await createPost({
+      url: item.link,
+      feedId: feed.id,
+      title: item.title,
+      createdAt: now,
+      updatedAt: now,
+      description: item.description,
+      publishedAt: new Date(item.pubDate),
+    } satisfies NewPost);
   }
+
+  console.log(
+    `Feed ${feed.name} collected, ${feedData.channel.item.length} posts found`,
+  );
+}
+
+function handleError(err: unknown) {
+  console.error(
+    `Error scraping feeds: ${err instanceof Error ? err.message : err}`,
+  );
 }
